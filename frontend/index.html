@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Smart Timetable Generator - AI-powered automatic timetable creation using Constraint Satisfaction Problem algorithm">
+    <title>Smart Timetable Generator | AI-Based</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                        <rect x="2" y="2" width="10" height="10" rx="2" fill="white" opacity="0.9"/>
+                        <rect x="16" y="2" width="10" height="10" rx="2" fill="white" opacity="0.6"/>
+                        <rect x="2" y="16" width="10" height="10" rx="2" fill="white" opacity="0.6"/>
+                        <rect x="16" y="16" width="10" height="10" rx="2" fill="white" opacity="0.9"/>
+                        <circle cx="14" cy="14" r="3" fill="white"/>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-title">TimeGenius</span>
+                    <span class="logo-sub">AI Timetable</span>
+                </div>
+            </div>
+            <button class="sidebar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="12" x2="21" y2="12"/>
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section">
+                <span class="nav-label">Main</span>
+                <a href="#" class="nav-item active" data-section="dashboard" id="nav-dashboard">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="7" height="7"/>
+                        <rect x="14" y="3" width="7" height="7"/>
+                        <rect x="14" y="14" width="7" height="7"/>
+                        <rect x="3" y="14" width="7" height="7"/>
+                    </svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-section="generate" id="nav-generate">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                    </svg>
+                    <span>Generate Timetable</span>
+                    <span class="nav-badge">AI</span>
+                </a>
+                <a href="#" class="nav-item" data-section="timetable" id="nav-timetable">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                        <line x1="16" y1="2" x2="16" y2="6"/>
+                        <line x1="8" y1="2" x2="8" y2="6"/>
+                        <line x1="3" y1="10" x2="21" y2="10"/>
+                    </svg>
+                    <span>View Timetables</span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <span class="nav-label">Configuration</span>
+                <a href="#" class="nav-item" data-section="subjects" id="nav-subjects">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                    </svg>
+                    <span>Subjects</span>
+                </a>
+                <a href="#" class="nav-item" data-section="teachers" id="nav-teachers">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                    <span>Teachers</span>
+                </a>
+            </div>
+
+            <div class="nav-section">
+                <span class="nav-label">Analytics</span>
+                <a href="#" class="nav-item" data-section="analytics" id="nav-analytics">
+                    <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="20" x2="18" y2="10"/>
+                        <line x1="12" y1="20" x2="12" y2="4"/>
+                        <line x1="6" y1="20" x2="6" y2="14"/>
+                    </svg>
+                    <span>Workload Analysis</span>
+                </a>
+            </div>
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="ai-badge">
+                <div class="ai-pulse"></div>
+                <span>AI Engine Active</span>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Top Bar -->
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12"/>
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                </button>
+                <div class="breadcrumb">
+                    <span id="pageTitle">Dashboard</span>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <div class="connection-status" id="connectionStatus">
+                    <div class="status-dot"></div>
+                    <span>Connected</span>
+                </div>
+                <div class="topbar-profile">
+                    <div class="profile-avatar">TG</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Notification Toast -->
+        <div class="toast-container" id="toastContainer"></div>
+
+        <!-- === DASHBOARD SECTION === -->
+        <section class="section active" id="section-dashboard">
+            <div class="section-header">
+                <div>
+                    <h1 class="section-title">Welcome to TimeGenius <span class="highlight">AI</span></h1>
+                    <p class="section-subtitle">Automatically generate conflict-free timetables using Constraint Satisfaction Problem algorithm</p>
+                </div>
+                <button class="btn btn-primary" onclick="navigateTo('generate')">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                    </svg>
+                    Generate Timetable
+                </button>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card" id="stat-subjects">
+                    <div class="stat-icon subjects-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="stat-subjects-count">0</div>
+                        <div class="stat-label">Total Subjects</div>
+                    </div>
+                    <div class="stat-trend up">+2 this week</div>
+                </div>
+
+                <div class="stat-card" id="stat-teachers">
+                    <div class="stat-icon teachers-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="stat-teachers-count">0</div>
+                        <div class="stat-label">Total Teachers</div>
+                    </div>
+                    <div class="stat-trend up">Active</div>
+                </div>
+
+                <div class="stat-card" id="stat-timetables">
+                    <div class="stat-icon timetables-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="stat-timetables-count">0</div>
+                        <div class="stat-label">Total Timetables</div>
+                    </div>
+                    <div class="stat-trend">Generated by AI</div>
+                </div>
+
+                <div class="stat-card" id="stat-active">
+                    <div class="stat-icon active-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                            <polyline points="16 7 22 7 22 13"/>
+                        </svg>
+                    </div>
+                    <div class="stat-info">
+                        <div class="stat-number" id="stat-active-count">0</div>
+                        <div class="stat-label">Active Timetables</div>
+                    </div>
+                    <div class="stat-trend up">In use</div>
+                </div>
+            </div>
+
+            <!-- AI Info Cards -->
+            <div class="info-row">
+                <div class="info-card glass">
+                    <div class="info-card-header">
+                        <div class="info-icon ai">🧠</div>
+                        <div>
+                            <h3>CSP Algorithm</h3>
+                            <p>Constraint Satisfaction Problem</p>
+                        </div>
+                    </div>
+                    <p>Uses <strong>Backtracking Search</strong> with <strong>Forward Checking</strong> and <strong>MRV heuristic</strong> to generate optimal, conflict-free timetables automatically.</p>
+                </div>
+                <div class="info-card glass">
+                    <div class="info-card-header">
+                        <div class="info-icon conflict">🔁</div>
+                        <div>
+                            <h3>Conflict Detection</h3>
+                            <p>Real-time constraint checking</p>
+                        </div>
+                    </div>
+                    <p>Automatically detects <strong>teacher double-booking</strong>, <strong>room conflicts</strong>, and <strong>availability violations</strong> with visual highlighting.</p>
+                </div>
+                <div class="info-card glass">
+                    <div class="info-card-header">
+                        <div class="info-icon export">📄</div>
+                        <div>
+                            <h3>Export Options</h3>
+                            <p>PDF & Excel formats</p>
+                        </div>
+                    </div>
+                    <p>Export any timetable as a professionally formatted <strong>PDF</strong> or <strong>Excel spreadsheet</strong> with one click, ready for printing or sharing.</p>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="quick-actions">
+                <h2 class="section-heading">Quick Actions</h2>
+                <div class="action-grid">
+                    <button class="action-card" onclick="navigateTo('subjects')">
+                        <div class="action-icon">📚</div>
+                        <span>Add Subject</span>
+                    </button>
+                    <button class="action-card" onclick="navigateTo('teachers')">
+                        <div class="action-icon">👨‍🏫</div>
+                        <span>Add Teacher</span>
+                    </button>
+                    <button class="action-card" onclick="navigateTo('generate')">
+                        <div class="action-icon">⚡</div>
+                        <span>Generate AI Timetable</span>
+                    </button>
+                    <button class="action-card" onclick="navigateTo('analytics')">
+                        <div class="action-icon">📊</div>
+                        <span>View Analytics</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- === SUBJECTS SECTION === -->
+        <section class="section" id="section-subjects">
+            <div class="section-header">
+                <div>
+                    <h1 class="section-title">Subjects</h1>
+                    <p class="section-subtitle">Manage your course subjects and assign teachers</p>
+                </div>
+                <button class="btn btn-primary" onclick="openSubjectModal()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"/>
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                    </svg>
+                    Add Subject
+                </button>
+            </div>
+
+            <div class="search-bar">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"/>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="text" id="subjectSearch" placeholder="Search subjects..." oninput="filterSubjects(this.value)">
+            </div>
+
+            <div class="data-table-wrapper">
+                <table class="data-table" id="subjectsTable">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Subject Name</th>
+                            <th>Code</th>
+                            <th>Credits</th>
+                            <th>Type</th>
+                            <th>Hours/Week</th>
+                            <th>Teachers</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="subjectsTableBody">
+                        <tr class="loading-row">
+                            <td colspan="8">
+                                <div class="spinner"></div>
+                                <span>Loading subjects...</span>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- === TEACHERS SECTION === -->
+        <section class="section" id="section-teachers">
+            <div class="section-header">
+                <div>
+                    <h1 class="section-title">Teachers</h1>
+                    <p class="section-subtitle">Manage faculty members, their subjects, and availability</p>
+                </div>
+                <button class="btn btn-primary" onclick="openTeacherModal()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"/>
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                    </svg>
+                    Add Teacher
+                </button>
+            </div>
+
+            <div class="teachers-grid" id="teachersGrid">
+                <div class="loading-card">
+                    <div class="spinner"></div>
+                    <span>Loading teachers...</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- === GENERATE SECTION === -->
+        <section class="section" id="section-generate">
+            <div class="section-header">
+                <div>
+                    <h1 class="section-title">Generate Timetable <span class="ai-chip">AI</span></h1>
+                    <p class="section-subtitle">Configure parameters and let the AI create a conflict-free timetable</p>
+                </div>
+            </div>
+
+            <div class="generate-layout">
+                <div class="generate-form glass">
+                    <h2 class="form-section-title">
+                        <span class="form-step-badge">1</span>
+                        Timetable Details
+                    </h2>
+                    <div class="form-group">
+                        <label for="genName">Timetable Name *</label>
+                        <input type="text" id="genName" placeholder="e.g., SE Computer Science - Sem III" class="form-input">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="genClass">Class Name</label>
+                            <input type="text" id="genClass" placeholder="e.g., SE Comp A" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="genSemester">Semester</label>
+                            <input type="text" id="genSemester" placeholder="e.g., Semester III" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="genYear">Academic Year</label>
+                            <input type="text" id="genYear" placeholder="e.g., 2025-26" class="form-input" value="2025-26">
+                        </div>
+                    </div>
+
+                    <h2 class="form-section-title">
+                        <span class="form-step-badge">2</span>
+                        Select Days
+                    </h2>
+                    <div class="days-selector">
+                        <label class="day-chip active" data-day="Monday"><input type="checkbox" value="Monday" checked hidden>Mon</label>
+                        <label class="day-chip active" data-day="Tuesday"><input type="checkbox" value="Tuesday" checked hidden>Tue</label>
+                        <label class="day-chip active" data-day="Wednesday"><input type="checkbox" value="Wednesday" checked hidden>Wed</label>
+                        <label class="day-chip active" data-day="Thursday"><input type="checkbox" value="Thursday" checked hidden>Thu</label>
+                        <label class="day-chip active" data-day="Friday"><input type="checkbox" value="Friday" checked hidden>Fri</label>
+                        <label class="day-chip" data-day="Saturday"><input type="checkbox" value="Saturday" hidden>Sat</label>
+                    </div>
+
+                    <h2 class="form-section-title">
+                        <span class="form-step-badge">3</span>
+                        Select Subjects
+                    </h2>
+                    <div class="subjects-picker" id="subjectsPicker">
+                        <div class="spinner-inline"></div>
+                    </div>
+                    <div class="select-all-row">
+                        <button class="btn btn-ghost btn-sm" onclick="selectAllSubjects()">Select All</button>
+                        <button class="btn btn-ghost btn-sm" onclick="clearAllSubjects()">Clear All</button>
+                    </div>
+
+                    <div class="generate-actions">
+                        <button class="btn btn-primary btn-lg btn-generate" id="generateBtn" onclick="runGenerate()">
+                            <div class="btn-generate-inner">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                                </svg>
+                                <span>Generate with AI</span>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Generation Progress -->
+                <div class="generate-info">
+                    <div class="algo-card glass">
+                        <h3>🧠 AI Algorithm</h3>
+                        <div class="algo-steps">
+                            <div class="algo-step" id="algo-step-1">
+                                <div class="algo-step-icon">1</div>
+                                <div>
+                                    <strong>CSP Formulation</strong>
+                                    <p>Variables: (day, slot) pairs<br>Domain: (subject, teacher, room)</p>
+                                </div>
+                            </div>
+                            <div class="algo-step" id="algo-step-2">
+                                <div class="algo-step-icon">2</div>
+                                <div>
+                                    <strong>MRV Heuristic</strong>
+                                    <p>Select most constrained variable first</p>
+                                </div>
+                            </div>
+                            <div class="algo-step" id="algo-step-3">
+                                <div class="algo-step-icon">3</div>
+                                <div>
+                                    <strong>Forward Checking</strong>
+                                    <p>Propagate constraints proactively</p>
+                                </div>
+                            </div>
+                            <div class="algo-step" id="algo-step-4">
+                                <div class="algo-step-icon">4</div>
+                                <div>
+                                    <strong>Backtracking</strong>
+                                    <p>Undo conflicts and explore alternatives</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="constraints-card glass">
+                        <h3>⚙️ Hard Constraints</h3>
+                        <ul class="constraint-list">
+                            <li>✅ No teacher double-booking</li>
+                            <li>✅ No class double-subject</li>
+                            <li>✅ Break slots respected</li>
+                            <li>✅ Teacher availability enforced</li>
+                            <li>✅ Max hours per teacher</li>
+                            <li>✅ Practical subjects in labs</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- === TIMETABLE VIEW SECTION === -->
+        <section class="section" id="section-timetable">
+            <div class="section-header">
+                <div>
+                    <h1 class="section-title">Timetables</h1>
+                    <p class="section-subtitle">View, edit, and export generated timetables</p>
+                </div>
+            </div>
+
+            <!-- Timetable List -->
+            <div id="timetableListView">
+                <div class="timetable-list" id="timetableList">
+                    <div class="loading-card">
+                        <div class="spinner"></div>
+                        <span>Loading timetables...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Timetable Detail View -->
+            <div id="timetableDetailView" style="display:none">
+                <div class="timetable-detail-header">
+                    <button class="btn btn-ghost" onclick="showTimetableList()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="19" y1="12" x2="5" y2="12"/>
+                            <polyline points="12 19 5 12 12 5"/>
+                        </svg>
+                        Back to List
+                    </button>
+                    <div class="timetable-meta" id="timetableMeta"></div>
+                    <div class="export-actions">
+                        <button class="btn btn-secondary" id="detectConflictsBtn" onclick="detectConflicts()">
+                            🔍 Detect Conflicts
+                        </button>
+                        <button class="btn btn-secondary" onclick="exportTimetable('pdf')">
+                            📄 Export PDF
+                        </button>
+                        <button class="btn btn-secondary" onclick="exportTimetable('excel')">
+                            📊 Export Excel
+                        </button>
+                    </div>
+                </div>
+
+                <div class="conflict-banner" id="conflictBanner" style="display:none">
+                    <span>⚠️ <strong id="conflictCount">0</strong> conflicts detected</span>
+                    <button onclick="document.getElementById('conflictBanner').style.display='none'">✕</button>
+                </div>
+
+                <div class="timetable-grid-wrapper">
+                    <div class="timetable-grid" id="timetableGrid">
+                        <!-- Generated by JS -->
+                    </div>
+                </div>
+
+                <div class="drag-hint">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="5 9 2 12 5 15"/>
+                        <polyline points="9 5 12 2 15 5"/>
+                        <polyline points="15 19 12 22 9 19"/>
+                        <polyline points="19 9 22 12 19 15"/>
+                        <line x1="2" y1="12" x2="22" y2="12"/>
+                        <line x1="12" y1="2" x2="12" y2="22"/>
+                    </svg>
+                    Drag & drop cells to rearrange subjects
+                </div>
+            </div>
+        </section>
+
+        <!-- === ANALYTICS SECTION === -->
+        <section class="section" id="section-analytics">
+            <div class="section-header">
+                <div>
+                    <h1 class="section-title">Workload Analysis</h1>
+                    <p class="section-subtitle">Teacher workload distribution and subject scheduling analytics</p>
+                </div>
+                <button class="btn btn-secondary" onclick="loadAnalytics()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="23 4 23 10 17 10"/>
+                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                    </svg>
+                    Refresh
+                </button>
+            </div>
+
+            <div class="analytics-grid" id="analyticsGrid">
+                <div class="loading-card">
+                    <div class="spinner"></div>
+                    <span>Loading analytics...</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- === MODALS === -->
+
+    <!-- Subject Modal -->
+    <div class="modal-overlay" id="subjectModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="subjectModalTitle">Add Subject</h2>
+                <button class="modal-close" onclick="closeSubjectModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="subjectId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="subjectName">Subject Name *</label>
+                        <input type="text" id="subjectName" class="form-input" placeholder="e.g., Data Structures">
+                    </div>
+                    <div class="form-group">
+                        <label for="subjectCode">Subject Code *</label>
+                        <input type="text" id="subjectCode" class="form-input" placeholder="e.g., DS101">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="subjectCredits">Credits</label>
+                        <input type="number" id="subjectCredits" class="form-input" value="3" min="1" max="6">
+                    </div>
+                    <div class="form-group">
+                        <label for="subjectHours">Hours/Week</label>
+                        <input type="number" id="subjectHours" class="form-input" value="3" min="1" max="10">
+                    </div>
+                    <div class="form-group">
+                        <label for="subjectType">Type</label>
+                        <select id="subjectType" class="form-input">
+                            <option value="false">Theory</option>
+                            <option value="true">Practical</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Assigned Teachers</label>
+                    <div class="teacher-chips" id="teacherChips">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" onclick="closeSubjectModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveSubject()">Save Subject</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Teacher Modal -->
+    <div class="modal-overlay" id="teacherModal">
+        <div class="modal modal-wide">
+            <div class="modal-header">
+                <h2 id="teacherModalTitle">Add Teacher</h2>
+                <button class="modal-close" onclick="closeTeacherModal()">✕</button>
+            </div>
+            <div class="modal-body">
+                <input type="hidden" id="teacherId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="teacherName">Full Name *</label>
+                        <input type="text" id="teacherName" class="form-input" placeholder="e.g., Prof. Rajesh Sharma">
+                    </div>
+                    <div class="form-group">
+                        <label for="teacherEmail">Email</label>
+                        <input type="email" id="teacherEmail" class="form-input" placeholder="teacher@college.edu">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="teacherDept">Department</label>
+                        <input type="text" id="teacherDept" class="form-input" placeholder="e.g., Computer Science">
+                    </div>
+                    <div class="form-group">
+                        <label for="teacherMaxHours">Max Hours/Week</label>
+                        <input type="number" id="teacherMaxHours" class="form-input" value="20" min="1" max="40">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Subjects Taught</label>
+                    <div class="subject-chips" id="subjectChips">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Availability (select available slots)</label>
+                    <div class="availability-grid" id="availabilityGrid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" onclick="closeTeacherModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveTeacher()">Save Teacher</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay backdrop -->
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+    <script src="js/api.js"></script>
+    <script src="js/timetable.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
